@@ -1,0 +1,347 @@
+/* .form-group / .form-row set display, which would otherwise override [hidden] */
+.mod-tasks [hidden] {
+  display: none !important;
+}
+
+/* Stats / filter pills */
+.mod-tasks .task-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.mod-tasks .task-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid var(--tint-hover);
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  text-align: left;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.mod-tasks .task-stat:hover {
+  background: var(--tint);
+  border-color: var(--primary);
+}
+
+.mod-tasks .task-stat:active {
+  background: var(--tint-hover);
+}
+
+.mod-tasks .task-stat.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-ink);
+}
+
+.mod-tasks .task-stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mod-tasks .task-stat-overdue .task-stat-value {
+  color: var(--danger);
+}
+
+.mod-tasks .task-stat-done .task-stat-value {
+  color: #15803d;
+}
+
+[data-theme="dark"] .mod-tasks .task-stat-done .task-stat-value {
+  color: #4ade80;
+}
+
+/* After the red and green numbers: neither can be read on the filled tile */
+.mod-tasks .task-stat.active .task-stat-value {
+  color: inherit;
+}
+
+.mod-tasks .task-stat-label {
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.mod-tasks .task-stat.active .task-stat-label {
+  font-weight: 700;
+}
+
+/* Toolbar */
+.mod-tasks .task-toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.mod-tasks .task-toolbar .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.mod-tasks .task-toolbar .select {
+  width: 200px;
+}
+
+/* Task cards */
+.mod-tasks .task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mod-tasks .task-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.mod-tasks .task-check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.mod-tasks .task-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.mod-tasks .task-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mod-tasks .task-note {
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.mod-tasks .task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: 8px;
+}
+
+.mod-tasks .task-subject {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mod-tasks .task-time {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.mod-tasks .task-card.is-overdue .task-time {
+  color: var(--danger-text);
+  font-weight: 600;
+}
+
+.mod-tasks .task-card.is-done .task-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.mod-tasks .task-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+/* Fold with the finished tasks; its arrow sits in line with the check boxes.
+   As wide as the cards, so a full tint would be louder than the tasks above it */
+.mod-tasks .task-done-toggle {
+  --btn-bg: var(--surface);
+  --btn-bg-hover: var(--primary-soft);
+  --btn-bg-press: var(--tint);
+  justify-content: flex-start;
+  gap: 12px;
+  height: 42px;
+  padding: 0 17px;
+  border-color: var(--border);
+  border-radius: var(--radius);
+}
+
+.mod-tasks .task-done-toggle[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+.mod-tasks .task-all-done {
+  padding: 8px 0;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.mod-tasks .empty-state p + p {
+  margin-top: 6px;
+}
+
+.mod-tasks .task-empty-action {
+  margin-top: 14px;
+}
+
+/* Bar after deleting a task, like .exp-undo; the padding keeps it off the last card */
+.mod-tasks {
+  padding-bottom: 36px;
+}
+
+/* Centered on the list and narrow enough to leave the checkboxes and buttons of the cards free */
+.mod-tasks .task-undo {
+  position: fixed;
+  bottom: 20px;
+  left: min(50% + var(--sidebar-width) / 2, var(--sidebar-width) + 660px); /* 660px: half of the widest .app-main */
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 380px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.mod-tasks .task-undo-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The margin keeps the bar as high as its text */
+.mod-tasks .task-undo-btn {
+  margin: -4px -6px -4px 0;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 7px;
+  background: var(--tint);
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+.mod-tasks .task-undo-btn:hover {
+  background: var(--tint-hover);
+}
+
+.mod-tasks .task-undo-btn:active {
+  background: var(--tint-press);
+}
+
+/* Otherwise a toast covers "Hoàn tác" */
+body:has(.task-undo) .toast-container {
+  bottom: 72px;
+}
+
+/* Modal content */
+.mod-tasks .task-due-preview {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary-text);
+}
+
+/* Habits have a third field in this row */
+.mod-tasks .form-row > [data-kind="daily_habit"]:not([hidden]) ~ .form-group:last-child {
+  grid-column: 1 / -1;
+}
+
+.mod-tasks .task-due-past {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--danger-text);
+}
+
+.mod-tasks .task-reopen {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--warning);
+  border-radius: var(--radius-sm);
+  background: var(--warning-soft);
+  color: var(--warning-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mod-tasks .task-reopen input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.mod-tasks .task-form-error {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  font-size: 13px;
+}
+
+.mod-tasks .task-delete-text {
+  margin-top: 8px;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* In the smallest window the buttons of the cards begin right beside the bar */
+@media (max-width: 930px) {
+  .mod-tasks .task-undo {
+    max-width: 360px;
+  }
+}
+
+@media (max-width: 900px) {
+  .mod-tasks .task-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .mod-tasks .task-undo {
+    left: 50%;
+  }
+}
+
+@media (max-width: 560px) {
+  .mod-tasks .task-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mod-tasks .task-toolbar {
+    flex-direction: column;
+  }
+
+  .mod-tasks .task-toolbar .select {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mod-tasks .task-stat:active,
+  .mod-tasks .task-undo-btn:active {
+    transform: translateY(1px);
+  }
+}

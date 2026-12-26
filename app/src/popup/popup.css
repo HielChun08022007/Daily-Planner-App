@@ -1,0 +1,317 @@
+.popup-body {
+  width: 400px;
+  height: 560px;
+  overflow: hidden;
+}
+
+.popup-root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 400px;
+  height: 560px;
+  overflow: hidden;
+  background: var(--bg);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.popup-root [hidden] {
+  display: none !important;
+}
+
+.popup-root button:focus-visible,
+.popup-root input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+/* Header */
+.pop-header {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.pop-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pop-date {
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Content */
+.pop-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.pop-block {
+  flex-shrink: 0;
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.pop-block-link:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.pop-title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.pop-sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.pop-calm {
+  padding: 2px 0;
+  color: var(--text-secondary);
+}
+
+.pop-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.pop-value {
+  font-weight: 600;
+}
+
+.popup-root .progress-bar {
+  height: 6px;
+}
+
+/* Block 1: schedule */
+.pop-class-main,
+.pop-class .pop-sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pop-class-main {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.pop-class.is-current .pop-class-main {
+  color: var(--success-text);
+}
+
+.pop-class.is-next .pop-class-main {
+  color: var(--primary-text);
+}
+
+/* Block 2: tasks */
+.pop-tasks {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pop-task {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -6px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.pop-task:hover {
+  background: var(--bg-subtle);
+}
+
+.pop-task input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.pop-prio {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background: var(--text-muted);
+}
+
+.pop-prio.is-high {
+  background: var(--danger);
+}
+
+.pop-prio.is-medium {
+  background: var(--warning);
+}
+
+.pop-task-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pop-task-when {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.pop-task-when.is-overdue {
+  font-weight: 600;
+  color: var(--danger-text);
+}
+
+.pop-task.is-done .pop-task-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* Block 3: spending */
+.pop-remain {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.pop-remain.warning {
+  font-weight: 600;
+  color: var(--warning-text);
+}
+
+.pop-remain.danger {
+  font-weight: 600;
+  color: var(--danger-text);
+}
+
+/* Footer quick-add */
+.pop-footer {
+  flex-shrink: 0;
+  padding: 8px 12px 10px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.pop-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 8px;
+  padding: 3px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.pop-tabs .pill-btn {
+  padding: 3px 8px;
+}
+
+.pop-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pop-form-row {
+  display: flex;
+  gap: 6px;
+}
+
+.pop-form .input,
+.pop-form .select {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+/* The title input sits directly in the column flex form, where flex: 1 would override its height. */
+.pop-form > .input {
+  flex: none;
+}
+
+.pop-form .btn {
+  flex-shrink: 0;
+  height: 32px;
+}
+
+/* Toast: sits just above the footer */
+.pop-toast {
+  position: absolute;
+  right: 12px;
+  bottom: 132px;
+  left: 12px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--success);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  font-weight: 500;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s;
+}
+
+.pop-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.pop-toast.error {
+  border-color: var(--danger);
+  color: var(--danger-text);
+}
+
+.pop-toast button {
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-weight: 600;
+  color: var(--primary);
+}

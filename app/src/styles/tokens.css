@@ -1,0 +1,258 @@
+:root {
+  color-scheme: light;
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Surfaces */
+  --bg: #f1f2f4;
+  --bg-subtle: #eceef1;
+  --surface: #ffffff;
+  --surface-hover: #f6f7f9;
+  --border: #d5d8de;
+  --border-strong: #a9afba;
+  --field-border: #8d95a5;
+
+  /* Text */
+  --text: #16191f;
+  --text-secondary: #434b5a;
+  --text-muted: #5a6272;
+
+  /* One ink per page: solid, solid on hover, solid when pressed, text on a tint, and the clearer
+     shade its tints are mixed from. --primary at the end of this file is the ink of the open page */
+  --ink-tasks: #2563eb;
+  --ink-tasks-hover: #1d4ed8;
+  --ink-tasks-press: #1e40af;
+  --ink-tasks-text: #1e3fa8;
+  --ink-tasks-wash: #3b82f6;
+
+  --ink-planner: #7c3aed;
+  --ink-planner-hover: #6a28d9;
+  --ink-planner-press: #581fb8;
+  --ink-planner-text: #5820b3;
+  --ink-planner-wash: #8b5cf6;
+
+  --ink-expenses: #0f766e;
+  --ink-expenses-hover: #0b615a;
+  --ink-expenses-press: #084d48;
+  --ink-expenses-text: #0a554f;
+  --ink-expenses-wash: #14b8a6;
+
+  --ink-schedule: #bd4b08;
+  --ink-schedule-hover: #9f3d05;
+  --ink-schedule-press: #823105;
+  --ink-schedule-text: #8a3605;
+  --ink-schedule-wash: #fb923c;
+
+  --ink-settings: #4a5d7c;
+  --ink-settings-hover: #3b4c68;
+  --ink-settings-press: #2e3c54;
+  --ink-settings-text: #324259;
+  --ink-settings-wash: #6b8fc9;
+
+  --on-ink: #ffffff;
+
+  /* Semantic */
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --success-text: #166534;
+
+  --warning: #d97706;
+  --warning-soft: #fffbeb;
+  --warning-text: #7f3f06;
+
+  --danger: #d0203c;
+  --danger-hover: #b01831;
+  --danger-press: #921228;
+  --danger-soft: #fef2f2;
+  --danger-text: #9c152c;
+  --on-danger: #ffffff;
+
+  --info: #0891b2;
+  --info-soft: #ecfeff;
+
+  /* How much of a wash goes into its tints; yellow needs more to show on white */
+  --mix-soft: 9%;
+  --mix-tint: 23%;
+  --mix-tint-hover: 36%;
+  --mix-tint-press: 47%;
+  --mix-amber: 12%;
+
+  --amber-wash: #fbbf24;
+  --red-wash: #f43f5e;
+  --green-wash: #22c55e;
+
+  --neutral-tint: #e6e8ec;
+  --neutral-tint-hover: #d8dbe1;
+  --neutral-tint-press: #cacdd5;
+
+  /* Radii & shadows */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 24px rgba(15, 23, 42, 0.12);
+
+  /* Layout */
+  --sidebar-width: 228px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #111317;
+  --bg-subtle: #15181d;
+  --surface: #1e2128;
+  --surface-hover: #262a32;
+  --border: #3b414c;
+  --border-strong: #5f6776;
+  --field-border: #6d7586;
+
+  --text: #f1f3f6;
+  --text-secondary: #c8cdd6;
+  --text-muted: #9ca4b2;
+
+  --ink-tasks: #6ea6ff;
+  --ink-tasks-hover: #8fbaff;
+  --ink-tasks-press: #a9caff;
+  --ink-tasks-text: #b5d2ff;
+  --ink-tasks-wash: #2f6fe6;
+
+  --ink-planner: #b094ff;
+  --ink-planner-hover: #c2acff;
+  --ink-planner-press: #d1c0ff;
+  --ink-planner-text: #d3c4ff;
+  --ink-planner-wash: #7b46ea;
+
+  --ink-expenses: #35c9b8;
+  --ink-expenses-hover: #5cdacb;
+  --ink-expenses-press: #83e6da;
+  --ink-expenses-text: #87e8dc;
+  --ink-expenses-wash: #0d9488;
+
+  --ink-schedule: #fb9148;
+  --ink-schedule-hover: #ffa869;
+  --ink-schedule-press: #ffbd8c;
+  --ink-schedule-text: #ffc297;
+  --ink-schedule-wash: #cf6200;
+
+  --ink-settings: #a3b4cf;
+  --ink-settings-hover: #b9c7dd;
+  --ink-settings-press: #cbd6e8;
+  --ink-settings-text: #ced9ea;
+  --ink-settings-wash: #51719f;
+
+  --on-ink: #14161b;
+
+  --success: #22c55e;
+  --success-soft: rgba(34, 197, 94, 0.15);
+  --success-text: #86efac;
+
+  --warning: #f59e0b;
+  --warning-soft: rgba(245, 158, 11, 0.16);
+  --warning-text: #ffd27a;
+
+  --danger: #fb6b78;
+  --danger-hover: #ff8b95;
+  --danger-press: #ffa7ae;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --danger-text: #ffb0b9;
+  --on-danger: #1d0a0e;
+
+  --info: #06b6d4;
+  --info-soft: rgba(6, 182, 212, 0.16);
+
+  --mix-soft: 15%;
+  --mix-tint: 44%;
+  --mix-tint-hover: 53%;
+  --mix-tint-press: 59%;
+  --mix-amber: 0%;
+
+  --amber-wash: #b07c07;
+  --red-wash: #cf2a48;
+  --green-wash: #15933f;
+
+  --neutral-tint: #343943;
+  --neutral-tint-hover: #414753;
+  --neutral-tint-press: #4d5462;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* Ink of the open page; blue also for the popup and until a page is drawn */
+body {
+  --primary: var(--ink-tasks);
+  --primary-hover: var(--ink-tasks-hover);
+  --primary-press: var(--ink-tasks-press);
+  --primary-text: var(--ink-tasks-text);
+  --wash: var(--ink-tasks-wash);
+}
+
+body:has(.mod-planner) {
+  --primary: var(--ink-planner);
+  --primary-hover: var(--ink-planner-hover);
+  --primary-press: var(--ink-planner-press);
+  --primary-text: var(--ink-planner-text);
+  --wash: var(--ink-planner-wash);
+}
+
+body:has(.mod-expenses) {
+  --primary: var(--ink-expenses);
+  --primary-hover: var(--ink-expenses-hover);
+  --primary-press: var(--ink-expenses-press);
+  --primary-text: var(--ink-expenses-text);
+  --wash: var(--ink-expenses-wash);
+}
+
+body:has(.mod-schedule) {
+  --primary: var(--ink-schedule);
+  --primary-hover: var(--ink-schedule-hover);
+  --primary-press: var(--ink-schedule-press);
+  --primary-text: var(--ink-schedule-text);
+  --wash: var(--ink-schedule-wash);
+}
+
+body:has(.mod-settings) {
+  --primary: var(--ink-settings);
+  --primary-hover: var(--ink-settings-hover);
+  --primary-press: var(--ink-settings-press);
+  --primary-text: var(--ink-settings-text);
+  --wash: var(--ink-settings-wash);
+}
+
+/* Reminders are always about tasks and classes, so they keep one colour on every page */
+#reminder-banner-host,
+#desktop-notice-host {
+  --primary: var(--ink-tasks);
+  --primary-hover: var(--ink-tasks-hover);
+  --primary-press: var(--ink-tasks-press);
+  --primary-text: var(--ink-tasks-text);
+  --wash: var(--ink-tasks-wash);
+}
+
+/* Everything derived from the ink above is mixed here, once */
+body,
+#reminder-banner-host,
+#desktop-notice-host {
+  --primary-soft: color-mix(in oklab, var(--wash) var(--mix-soft), var(--surface));
+  --tint: color-mix(in oklab, var(--wash) var(--mix-tint), var(--surface));
+  --tint-hover: color-mix(in oklab, var(--wash) var(--mix-tint-hover), var(--surface));
+  --tint-press: color-mix(in oklab, var(--wash) var(--mix-tint-press), var(--surface));
+
+  --red-soft: color-mix(in oklab, var(--red-wash) var(--mix-soft), var(--surface));
+  --red-tint: color-mix(in oklab, var(--red-wash) var(--mix-tint), var(--surface));
+  --red-tint-hover: color-mix(in oklab, var(--red-wash) var(--mix-tint-hover), var(--surface));
+  --red-tint-press: color-mix(in oklab, var(--red-wash) var(--mix-tint-press), var(--surface));
+
+  --amber-soft: color-mix(in oklab, var(--amber-wash) var(--mix-soft), var(--surface));
+  --amber-tint: color-mix(in oklab, var(--amber-wash) calc(var(--mix-tint) + var(--mix-amber)), var(--surface));
+  --amber-tint-hover: color-mix(in oklab, var(--amber-wash) calc(var(--mix-tint-hover) + var(--mix-amber)), var(--surface));
+  --amber-tint-press: color-mix(in oklab, var(--amber-wash) calc(var(--mix-tint-press) + var(--mix-amber)), var(--surface));
+
+  --green-tint: color-mix(in oklab, var(--green-wash) var(--mix-tint), var(--surface));
+  --green-tint-hover: color-mix(in oklab, var(--green-wash) var(--mix-tint-hover), var(--surface));
+  --green-tint-press: color-mix(in oklab, var(--green-wash) var(--mix-tint-press), var(--surface));
+}

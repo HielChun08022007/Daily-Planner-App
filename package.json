@@ -1,0 +1,49 @@
+{
+  "name": "tro-ly-hoc-tap-desktop",
+  "version": "1.0.0",
+  "description": "Trợ Lý Học Tập & Cá Nhân — Ứng dụng Desktop Windows chạy độc lập với khay hệ thống và thông báo gốc.",
+  "author": "Tro Ly Hoc Tap",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.trolyhoctap.desktop",
+    "productName": "Tro Ly Hoc Tap",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "app/**/*",
+      "package.json"
+    ],
+    "afterPack": "build/after-pack.js",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "app/assets/icons/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "TroLyHocTap-Portable-${version}.exe"
+    }
+  }
+}

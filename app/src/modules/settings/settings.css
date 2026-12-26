@@ -1,0 +1,177 @@
+.mod-settings .settings-sections {
+  display: grid;
+  gap: 16px;
+  max-width: 760px;
+}
+
+.mod-settings .section-title {
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.mod-settings .section-desc {
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+}
+
+.mod-settings .section-hint {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.mod-settings .check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.mod-settings .check-row input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.mod-settings .quiet-hours {
+  max-width: 360px;
+}
+
+.mod-settings .input:disabled {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.mod-settings .action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mod-settings .file-btn {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Visually hidden but still focusable; the label acts as the button */
+.mod-settings .file-btn input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* A label is never :disabled, so .btn would still react to the mouse */
+.mod-settings .file-btn:has(input:disabled) {
+  --btn-bg-hover: var(--btn-bg);
+  --btn-bg-press: var(--btn-bg);
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mod-settings .banner {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.mod-settings .banner-success {
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--success-text);
+}
+
+.mod-settings .banner-error {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger-text);
+}
+
+.mod-settings .auto-backups {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.mod-settings .auto-backups-title {
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mod-settings .backup-list {
+  max-height: 260px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.mod-settings .backup-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 4px;
+}
+
+.mod-settings .backup-item + .backup-item {
+  border-top: 1px solid var(--border);
+}
+
+.mod-settings .backup-info {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mod-settings .backup-kind,
+.mod-settings .backup-empty {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.mod-settings .data-path-info {
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.mod-settings .confirm-text {
+  color: var(--text-secondary);
+}
+
+.mod-settings .import-filename {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.mod-settings .import-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  font-weight: 600;
+  list-style: none;
+}
+
+.mod-settings .import-auto-backup {
+  margin: 14px 0 0;
+}
+
+.mod-settings .file-btn:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

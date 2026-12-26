@@ -1,0 +1,270 @@
+.mod-planner .planner-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.mod-planner .date-nav {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.mod-planner .date-nav [data-action="prev"],
+.mod-planner .date-nav [data-action="next"] {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.mod-planner .date-label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.mod-planner .progress-card {
+  margin-bottom: 20px;
+}
+
+.mod-planner .progress-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.mod-planner .progress-title {
+  font-weight: 600;
+}
+
+.mod-planner .progress-text {
+  color: var(--text-secondary);
+}
+
+/* Unfinished plans of earlier days */
+.mod-planner .unfinished-card {
+  margin-bottom: 20px;
+  border-left: 4px solid var(--warning);
+}
+
+.mod-planner .unfinished-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.mod-planner .unfinished-heading {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mod-planner .unfinished-list {
+  max-height: 260px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.mod-planner .unfinished-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+}
+
+.mod-planner .unfinished-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.mod-planner .unfinished-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mod-planner .unfinished-meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.mod-planner .plan-group {
+  margin-bottom: 22px;
+}
+
+.mod-planner .group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.mod-planner .group-count {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.mod-planner .plan-list {
+  display: grid;
+  gap: 10px;
+}
+
+.mod-planner .plan-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mod-planner .plan-title {
+  flex: 1;
+  min-width: 0;
+  padding-top: 3px;
+  font-size: 14.5px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mod-planner .plan-card.is-done .plan-title {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.mod-planner .plan-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 6px;
+}
+
+.mod-planner .plan-status {
+  width: auto;
+  height: 30px;
+  padding: 0 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.mod-planner .plan-status.status-doing {
+  color: var(--primary-text);
+}
+
+.mod-planner .plan-status.status-done {
+  color: var(--success-text);
+}
+
+/* Keep the popup list readable: options would otherwise inherit the status color */
+.mod-planner .plan-status option {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.mod-planner .check-count {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.mod-planner .check-list {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mod-planner .check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  border-radius: var(--radius-sm);
+}
+
+.mod-planner .check-item:hover {
+  background: var(--surface-hover);
+}
+
+.mod-planner .check-label {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 5px 4px;
+  cursor: pointer;
+}
+
+.mod-planner .check-label input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--primary);
+}
+
+.mod-planner .check-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mod-planner .check-item.is-done .check-text {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+/* One per line, so softer than the button that deletes the whole plan */
+.mod-planner .check-delete {
+  --btn-bg: var(--red-soft);
+  --btn-bg-hover: var(--red-tint-hover);
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin: 3px 3px 3px 0;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.mod-planner .check-add {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.mod-planner .check-add .input {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.mod-planner .empty-cta {
+  margin-top: 14px;
+}
+
+.mod-planner .form-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.mod-planner .form-error {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  font-size: 13px;
+}
+
+.mod-planner .confirm-text {
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .mod-planner .plan-head {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

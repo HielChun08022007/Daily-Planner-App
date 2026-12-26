@@ -1,0 +1,1184 @@
+.mod-expenses {
+  --exp-income: #0369a1;
+  --exp-expense: #dc2626;
+  --exp-box: var(--surface-hover); /* on a darker grey the red is under 4.5:1 */
+}
+
+[data-theme="dark"] .mod-expenses {
+  --exp-income: #38bdf8;
+  --exp-expense: #f87171;
+  --exp-box: var(--bg-subtle);
+}
+
+.mod-expenses .exp-income {
+  color: var(--exp-income);
+}
+
+.mod-expenses .exp-expense {
+  color: var(--exp-expense);
+}
+
+/* Delete buttons have this class too, but their text goes with their tint */
+.mod-expenses .btn.exp-expense {
+  color: var(--btn-text);
+}
+
+.mod-expenses .exp-muted {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
+
+.mod-expenses .exp-title {
+  margin-bottom: 12px;
+}
+
+.mod-expenses .exp-section-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.mod-expenses .exp-subheading {
+  margin: 14px 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.mod-expenses section.card {
+  margin-bottom: 14px;
+}
+
+/* ---------- Tab bar & alerts ---------- */
+
+.mod-expenses .exp-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.mod-expenses .exp-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.mod-expenses .exp-tab:hover {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+}
+
+.mod-expenses .exp-tab.active {
+  background: var(--primary);
+  color: var(--on-ink);
+}
+
+.mod-expenses .exp-tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--exp-expense);
+}
+
+.mod-expenses .exp-alert {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  border: 1px solid transparent;
+}
+
+.mod-expenses .exp-alert.warning {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+  border-color: var(--warning);
+}
+
+.mod-expenses .exp-alert.danger {
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  border-color: var(--danger);
+}
+
+.mod-expenses .exp-alert-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mod-expenses .exp-alert-line span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mod-expenses .exp-alert-more {
+  flex-shrink: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ---------- Shared controls ---------- */
+
+.mod-expenses .exp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.mod-expenses .exp-segments {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--neutral-tint);
+}
+
+.mod-expenses .exp-segment {
+  flex: 1;
+  padding: 5px 14px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mod-expenses .exp-segment:hover {
+  background: var(--neutral-tint-press);
+  color: var(--text);
+}
+
+.mod-expenses .exp-segment.active {
+  background: var(--primary);
+  color: var(--on-ink);
+}
+
+.mod-expenses .exp-round-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--primary-text);
+  transition: background-color 0.12s;
+}
+
+.mod-expenses .exp-round-btn:hover {
+  background: var(--tint-hover);
+}
+
+.mod-expenses .exp-round-btn:active {
+  background: var(--tint-press);
+}
+
+.mod-expenses .exp-period-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.mod-expenses .exp-period-label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 220px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.mod-expenses .exp-month-input {
+  width: 200px; /* fits "Tháng Mười Một 2026" */
+  height: 36px;
+}
+
+/* Invisible native date/month input stretched over its styled pill: a click anywhere opens the picker */
+.mod-expenses .exp-native-picker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.mod-expenses .exp-native-picker::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.mod-expenses .exp-period-label:focus-within,
+.mod-expenses .exp-date-pill:focus-within {
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.mod-expenses .exp-search {
+  position: relative;
+  flex: 0 1 300px;
+  color: var(--text-muted);
+}
+
+.mod-expenses .exp-search svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.mod-expenses .exp-search .input {
+  height: 40px;
+  padding-left: 36px;
+}
+
+.mod-expenses .exp-cat-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 26px;
+}
+
+/* ---------- Transaction rows ---------- */
+
+.mod-expenses .exp-txn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mod-expenses .exp-txn:last-child {
+  border-bottom: none;
+}
+
+.mod-expenses .exp-txn:hover {
+  background: var(--surface-hover);
+}
+
+.mod-expenses .exp-txn-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.mod-expenses .exp-txn-cat {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* At most two lines; the full note is in the tooltip */
+.mod-expenses .exp-txn-note {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.mod-expenses .exp-txn-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.mod-expenses .exp-txn-amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mod-expenses .exp-txn-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.mod-expenses .exp-txn-actions .btn {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+}
+
+/* ---------- Entry tab & transaction form ---------- */
+
+.mod-expenses .exp-entry-grid {
+  display: grid;
+  grid-template-columns: minmax(360px, 480px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.mod-expenses .exp-field {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.mod-expenses .exp-field-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.mod-expenses .exp-date-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mod-expenses .exp-date-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--tint);
+  color: var(--primary-text);
+  font-weight: 700;
+}
+
+.mod-expenses .exp-date-pill:hover {
+  background: var(--tint-hover);
+}
+
+.mod-expenses .exp-date-pill:active {
+  background: var(--tint-press);
+}
+
+.mod-expenses .exp-amount-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 12px;
+  border: 1px solid var(--field-border);
+  border-radius: 8px;
+  background: var(--surface);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.mod-expenses .exp-amount-box:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--tint);
+}
+
+.mod-expenses .exp-amount-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.mod-expenses .exp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.mod-expenses .exp-chip {
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: var(--tint);
+  color: var(--primary-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.mod-expenses .exp-chip:hover {
+  background: var(--tint-hover);
+}
+
+.mod-expenses .exp-chip:active {
+  background: var(--tint-press);
+}
+
+.mod-expenses .exp-tiles-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+
+.mod-expenses .exp-link-btn {
+  margin: -4px 0;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 7px;
+  background: var(--tint);
+  color: var(--primary-text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.mod-expenses .exp-link-btn:hover {
+  background: var(--tint-hover);
+}
+
+.mod-expenses .exp-link-btn:active {
+  background: var(--tint-press);
+}
+
+.mod-expenses .exp-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mod-expenses .exp-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 70px;
+  padding: 8px 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.mod-expenses .exp-tile:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+/* The icons keep their own colours, so the page colour goes on the edge and the name */
+.mod-expenses .exp-tile.active {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+  background: var(--primary-soft);
+}
+
+.mod-expenses .exp-tile-label {
+  max-width: 100%;
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.mod-expenses .exp-tile.active .exp-tile-label {
+  margin: -1px 0;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: var(--primary);
+  color: var(--on-ink);
+  font-weight: 700;
+}
+
+.mod-expenses .exp-form-error {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  color: var(--danger-text);
+  font-size: 12.5px;
+  margin-top: 12px;
+}
+
+/* Stays at the bottom of the window while the categories scroll behind it (margins undo the card padding) */
+.mod-expenses .exp-submit-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin: 14px -18px -16px;
+  padding: 10px 18px 14px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.mod-expenses #exp-form .exp-tile,
+.mod-expenses #exp-form .exp-form-error {
+  scroll-margin-bottom: 80px;
+}
+
+.mod-expenses .exp-submit {
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mod-expenses .exp-day-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.mod-expenses .exp-day-summary > div {
+  display: flex;
+  flex-direction: column;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--exp-box);
+}
+
+.mod-expenses .exp-day-summary strong {
+  font-size: 18px;
+}
+
+.mod-expenses .exp-day-budget {
+  margin-bottom: 12px;
+}
+
+/* ---------- Calendar tab ---------- */
+
+.mod-expenses .exp-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.mod-expenses .exp-cal-head {
+  margin-bottom: 6px;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mod-expenses .exp-cal-head .sat,
+.mod-expenses .exp-cal-cell.sat .exp-cal-day {
+  color: var(--exp-income);
+}
+
+.mod-expenses .exp-cal-head .sun,
+.mod-expenses .exp-cal-cell.sun .exp-cal-day {
+  color: var(--exp-expense);
+}
+
+.mod-expenses .exp-cal-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 70px;
+  padding: 5px 7px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  text-align: right;
+}
+
+.mod-expenses .exp-cal-cell:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.mod-expenses .exp-cal-cell.outside {
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.mod-expenses .exp-cal-cell.outside > span {
+  opacity: 0.75;
+}
+
+.mod-expenses .exp-cal-cell.selected {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+  background: var(--primary-soft);
+}
+
+.mod-expenses .exp-cal-day {
+  align-self: flex-start;
+  min-width: 22px;
+  margin-bottom: auto;
+  border-radius: var(--radius-full);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 22px;
+  text-align: center;
+}
+
+.mod-expenses .exp-cal-cell.today .exp-cal-day {
+  background: var(--primary);
+  color: var(--on-ink);
+}
+
+.mod-expenses .exp-cal-amount {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mod-expenses .exp-month-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.mod-expenses .exp-month-strip > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.mod-expenses .exp-month-strip strong {
+  font-size: 16px;
+}
+
+.mod-expenses .exp-ledger-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mod-expenses .exp-day-group {
+  margin-bottom: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: clip; /* "hidden" would make Chromium ignore the scroll margin */
+  scroll-margin-bottom: 14px;
+}
+
+.mod-expenses .exp-day-group.selected {
+  border-color: var(--primary);
+}
+
+.mod-expenses .exp-day-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px;
+  background: var(--exp-box);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.mod-expenses .exp-day-group.selected .exp-day-head {
+  background: var(--primary-soft);
+}
+
+.mod-expenses .exp-day-empty {
+  padding: 8px 12px;
+}
+
+/* ---------- Report tab ---------- */
+
+.mod-expenses .exp-report-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.mod-expenses .exp-report-summary .card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+}
+
+.mod-expenses .exp-report-summary strong {
+  font-size: 17px;
+}
+
+.mod-expenses .exp-report-summary .exp-report-net {
+  grid-column: 1 / -1;
+}
+
+.mod-expenses .exp-report-summary .exp-report-net strong {
+  font-size: 22px;
+}
+
+.mod-expenses .exp-report-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+  margin-top: 14px;
+}
+
+.mod-expenses .exp-donut,
+.mod-expenses .exp-trend svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mod-expenses .exp-callout-pct {
+  fill: var(--text-secondary);
+  font-size: 11.5px;
+}
+
+.mod-expenses .exp-callout-name {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mod-expenses .exp-donut-title {
+  fill: var(--text-muted);
+  font-size: 12px;
+}
+
+.mod-expenses .exp-donut-total {
+  fill: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.mod-expenses .exp-trend {
+  margin-top: 16px;
+}
+
+.mod-expenses .exp-trend-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+}
+
+.mod-expenses .exp-trend-income {
+  fill: var(--exp-income);
+}
+
+.mod-expenses .exp-trend-expense {
+  fill: var(--exp-expense);
+}
+
+.mod-expenses .exp-trend-axis {
+  stroke: var(--border-strong);
+}
+
+.mod-expenses .exp-trend-label {
+  fill: var(--text-muted);
+  font-size: 11px;
+}
+
+.mod-expenses .exp-report-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 6px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  text-align: left;
+}
+
+.mod-expenses .exp-report-row:hover {
+  background: var(--surface-hover);
+}
+
+.mod-expenses .exp-report-row strong {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mod-expenses .exp-report-amount {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mod-expenses .exp-report-pct {
+  width: 52px;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  text-align: right;
+}
+
+.mod-expenses .exp-report-arrow {
+  color: var(--text-muted);
+  transition: transform 0.15s;
+}
+
+.mod-expenses .exp-report-row.open .exp-report-arrow {
+  transform: rotate(90deg);
+}
+
+.mod-expenses .exp-report-drawer {
+  padding: 2px 8px 2px 16px;
+  background: var(--exp-box);
+  border-bottom: 1px solid var(--border);
+}
+
+.mod-expenses .exp-report-drawer .exp-txn:hover {
+  background: var(--surface);
+}
+
+/* ---------- Budget tab ---------- */
+
+.mod-expenses .exp-budget-list {
+  padding: 4px 8px;
+}
+
+.mod-expenses .exp-budget-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 10px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  text-align: left;
+}
+
+.mod-expenses .exp-budget-row:last-child {
+  border-bottom: none;
+}
+
+.mod-expenses .exp-budget-row:hover {
+  background: var(--surface-hover);
+}
+
+.mod-expenses .exp-budget-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 5px;
+  min-width: 0;
+}
+
+.mod-expenses .exp-budget-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mod-expenses .exp-budget-track {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mod-expenses .exp-budget-pct {
+  width: 48px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: right;
+}
+
+.mod-expenses .exp-bar {
+  display: block;
+  flex: 1;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.mod-expenses .exp-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--success);
+  transition: width 0.25s ease;
+}
+
+.mod-expenses .exp-bar-fill.warning {
+  background: var(--warning);
+}
+
+.mod-expenses .exp-bar-fill.danger {
+  background: var(--exp-expense);
+}
+
+.mod-expenses .exp-limit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.mod-expenses .exp-limit-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.mod-expenses .exp-limit-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mod-expenses .exp-limit-name svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Category manager ---------- */
+
+.mod-expenses .exp-cat-add {
+  width: 100%;
+  margin: 14px 0 8px;
+}
+
+.mod-expenses .exp-cat-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.mod-expenses .exp-cat-row:last-child {
+  border-bottom: none;
+}
+
+.mod-expenses .exp-cat-row.is-hidden .exp-cat-icon,
+.mod-expenses .exp-cat-row.is-hidden .exp-txn-main {
+  opacity: 0.55;
+}
+
+.mod-expenses .exp-cat-choices {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mod-expenses .exp-cat-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: inherit;
+}
+
+.mod-expenses .exp-cat-choice:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.mod-expenses .exp-cat-choice.active {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+  background: var(--primary-soft);
+}
+
+.mod-expenses .exp-cat-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+}
+
+.mod-expenses .exp-cat-delete {
+  margin-right: auto;
+}
+
+/* ---------- Undo banner ---------- */
+
+/* Fixed so it stays visible when deleting from far down a list; sits below modals. */
+.mod-expenses .exp-undo {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  transform: translateX(-50%);
+}
+
+/* Above the save button on the entry tab */
+.mod-expenses:has(#exp-form) .exp-undo {
+  bottom: 84px;
+}
+
+.mod-expenses .exp-undo-btn {
+  margin: -4px -6px -4px 0;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 7px;
+  background: var(--tint);
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+.mod-expenses .exp-undo-btn:hover {
+  background: var(--tint-hover);
+}
+
+.mod-expenses .exp-undo-btn:active {
+  background: var(--tint-press);
+}
+
+/* ---------- Responsive ---------- */
+
+/* The day list sits next to the calendar, as tall as the calendar, and scrolls on its own */
+@media (min-width: 1160px) {
+  .mod-expenses .exp-cal-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .mod-expenses .exp-cal-layout > section.card {
+    margin-bottom: 0;
+  }
+
+  .mod-expenses #exp-ledger {
+    display: flex;
+    flex-direction: column;
+    height: 0;
+    min-height: 100%;
+  }
+
+  .mod-expenses .exp-ledger-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .mod-expenses .exp-ledger-actions {
+    display: contents;
+  }
+
+  .mod-expenses .exp-ledger-actions .exp-segments {
+    order: 1;
+    width: 100%;
+  }
+
+  .mod-expenses .exp-cal-cell {
+    padding: 5px 4px;
+  }
+
+  .mod-expenses .exp-cal-amount {
+    font-size: 11px;
+  }
+}
+
+/* Stacked layout: search results take the calendar's place instead of appearing below it */
+@media (max-width: 1159.98px) {
+  .mod-expenses .exp-cal-layout.searching .exp-calendar {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .mod-expenses .exp-entry-grid,
+  .mod-expenses .exp-report-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .mod-expenses .exp-tab span:not(.exp-tab-dot) {
+    font-size: 12px;
+  }
+
+  .mod-expenses .exp-cal-cell {
+    padding: 4px 3px;
+  }
+
+  .mod-expenses .exp-cal-amount {
+    font-size: 10px;
+  }
+
+  .mod-expenses .exp-txn {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mod-expenses .exp-tab:active,
+  .mod-expenses .exp-segment:active,
+  .mod-expenses .exp-round-btn:active,
+  .mod-expenses .exp-chip:active,
+  .mod-expenses .exp-link-btn:active,
+  .mod-expenses .exp-tile:active,
+  .mod-expenses .exp-undo-btn:active {
+    transform: translateY(1px);
+  }
+}

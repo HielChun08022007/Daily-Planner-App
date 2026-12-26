@@ -2,6 +2,12 @@
 
 Ứng dụng Windows cho sinh viên: nhắc việc, lập kế hoạch, ghi thu chi và xem lịch học trong một cửa sổ. App chạy ngầm ở khay hệ thống để nhắc đúng giờ. Dữ liệu chỉ nằm trên máy bạn, không cần tài khoản.
 
+## Tải về
+
+**[Tải bản mới nhất cho Windows](https://github.com/HielChun08022007/Daily-Planner-App/releases/latest)**
+
+Trong phần **Assets**, tải file `.exe` rồi mở, không cần cài đặt. File chưa được ký số, nên Windows có thể hiện cảnh báo ở lần mở đầu tiên.
+
 ![Trang Nhắc việc](docs/images/tasks.png)
 
 ## Tính năng
@@ -57,8 +63,6 @@ npm.cmd start
 ```powershell
 npm.cmd run build
 ```
-
-File `.exe` chưa được ký số, nên Windows có thể hiện cảnh báo ở lần mở đầu tiên.
 
 ## Dữ liệu của bạn
 
